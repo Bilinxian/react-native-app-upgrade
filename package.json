@@ -22,5 +22,22 @@
   "bugs": {
     "url": "https://github.com/Bilinxian/react-native-app-upgrade/issues"
   },
-  "homepage": "https://github.com/Bilinxian/react-native-app-upgrade#readme"
+  "homepage": "https://github.com/Bilinxian/react-native-app-upgrade#readme",
+  "types": "index.ts",
+  "dependencies": {
+    "react-native-blob-util": "^0.24.10"
+  },
+  "codegenConfig": {
+    "name": "RNAppUpgradeSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.songlcy.rnupgrade"
+    },
+    "ios": {
+      "modulesProvider": {
+        "upgrade": "upgrade"
+      }
+    }
+  }
 }

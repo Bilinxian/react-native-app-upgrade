@@ -1,20 +1,27 @@
-import {TurboModule, TurboModuleRegistry} from 'react-native';
+import type {TurboModule} from 'react-native';
+import {TurboModuleRegistry} from 'react-native';
 
-type LATER_VERSION_EXIST = 1
-type LATER_VERSION_NOT_EXIST = 0
-type updateAvailable = LATER_VERSION_NOT_EXIST | LATER_VERSION_EXIST
-type SHOW_DIALOG_SUCCESS = 0
-type SHOW_DIALOG_FAILURE = 1
 type CheckUpdateResult = {
-  updateAvailable: updateAvailable
+  // 1：有新版本；0：没有新版本
+  updateAvailable: number
   versionName: string
   versionCode: number
 }
 
 export interface Spec extends TurboModule {
+  readonly getConstants: () => {downloadApkFilePath: string};
+
+  // 仅 harmony 实现，Android / iOS 调用会 reject
   checkUpgrade(): Promise<CheckUpdateResult>
 
-  startUpgrade(): Promise<SHOW_DIALOG_SUCCESS | SHOW_DIALOG_FAILURE>
+  // 仅 harmony 实现，resolve 0 表示弹窗成功，1 表示失败；Android / iOS 调用会 reject
+  startUpgrade(): Promise<number>
+
+  // 仅 iOS 实现
+  openAPPStore(appid: string): void;
+
+  // 仅 Android 实现
+  installApk(filePath: string): void;
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>('upgrade');

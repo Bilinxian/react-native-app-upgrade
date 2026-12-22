@@ -8,9 +8,10 @@ Pod::Spec.new do |s|
    s.summary       = package['description']
    s.homepage      = "https://github.com/songxiaoliang/react-native-app-upgrade#readme"
    s.license       = "MIT"
-   s.platforms     = { :ios => "8.0", :tvos => "9.0" }
+   s.platforms     = { :ios => "15.1" }
    s.source        = { :git => "https://github.com/songxiaoliang/react-native-app-upgrade.git", :tag => "v#{s.version}" }
-   s.source_files  = "ios/*.{h,m}"
+   s.source_files  = "ios/*.{h,m,mm}"
 
-   s.dependency 'React-Core'
+   # 新架构：拉取 React-Codegen / RCT-Folly 等依赖，并生成 RNAppUpgradeSpec
+   install_modules_dependencies(s)
  end

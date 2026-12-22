@@ -1,8 +1,8 @@
 import {Platform} from "react-native";
 import ReactNativeBlobUtil from "react-native-blob-util";
-import upgrade from './src/index'
+import upgrade from './src/NativeUpgrade'
 
-const ANDROID_PLATFORM = Platform.OS === 'android';
+const IOS_PLATFORM = Platform.OS === 'ios'
 
 function handlerVersionString(version: string) {
   let versions = version.split('.');
@@ -35,7 +35,7 @@ function getFilesize(size: number) {
  * @param version  本地版本
  */
 export async function checkUpdate(appId: string, version: string) {
-  if (!ANDROID_PLATFORM) {
+  if (IOS_PLATFORM) {
     try {
       const response = await fetch(
         `https://itunes.apple.com/cn/lookup?id=${appId}&t=${Date.now()}`
@@ -74,7 +74,7 @@ export async function checkUpdate(appId: string, version: string) {
  * @param appid
  */
 export const openAPPStore = (appid: string) => {
-  if (!ANDROID_PLATFORM) {
+  if (IOS_PLATFORM) {
     upgrade.openAPPStore(appid);
   }
 };
@@ -91,7 +91,7 @@ export const downloadApk = async ({
                                     interval = 250,
                                     downloadInstall = true,
                                   }: { apkUrl: string, callback: any, interval: number, downloadInstall: boolean }) => {
-  const apkFilePath = upgrade.downloadApkFilePath;
+  const apkFilePath = upgrade.getConstants().downloadApkFilePath;
   // const apkHasDownload = await checkApkFileExist(apkFilePath);
   // if (apkHasDownload) {
   //     upgrade.installApk(downloadApkFilePath);
